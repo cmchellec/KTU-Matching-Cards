@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KTU Matching Cards</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="ktu-release" content="KTU-3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://script.google.com https://script.googleusercontent.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#102e68;--navy:#133879;--gap:clamp(9px,1.6vh,16px);color:var(--ink);font-family:"Trebuchet MS",Verdana,Arial,sans-serif}
@@ -29,7 +33,7 @@ h1 svg{display:inline-block;width:.65em;vertical-align:top;margin:0 .16em}
 .stat svg{width:1.25em;height:1.25em}
 #board{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--gap) + 3px) var(--gap)}
 .card{position:relative;aspect-ratio:.98;padding:0;background:none;perspective:800px;border-radius:16px;min-width:0;transition:transform .15s}
-.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .34s cubic-bezier(.3,.15,.15,1)}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s cubic-bezier(.3,.15,.15,1)}
 .up .inner{transform:rotateY(180deg)}
 .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border:clamp(3px,.5vh,5px) solid white;border-radius:clamp(13px,2.1vh,23px);box-shadow:0 4px 0 #567fb8,0 8px 11px #1747792d;overflow:hidden}
 .back{background:linear-gradient(152deg,#328cfa,#1755d7 65%,#2444c2);box-shadow:inset 0 3px 0 #68b1ff, inset 0 -4px 0 #1033ad,0 4px 0 #527db8,0 8px 12px #15407133}
@@ -217,7 +221,7 @@ body{color:#143669}
 .panel form{text-align:left;display:grid;gap:16px}
 .panel form .tiny{margin:0}
 .panel label,.panel legend{font-weight:bold;font-size:15px;line-height:1.3}
-.panel input:not([type=checkbox],[type=radio]),.panel select{color:#10346a;min-width:0;background:#f8fbff;font:normal 16px Arial,sans-serif;width:100%;padding:12px;border:1.5px solid #c4d6ea;border-radius:12px;display:block;margin:6px 0 0}
+.panel input:not([type=radio]),.panel select{color:#10346a;min-width:0;background:#f8fbff;font:normal 16px Arial,sans-serif;width:100%;padding:12px;border:1.5px solid #c4d6ea;border-radius:12px;display:block;margin:6px 0 0}
 .panel input:focus,.panel select:focus,.choices input:focus-visible+span{outline:3px solid #99ceff}
 .panel small{font-weight:normal}
 .panel button{font-weight:700}
@@ -238,11 +242,7 @@ body{color:#143669}
 button:disabled{opacity:.55;cursor:default}
 .link{background:none;padding:7px 5px;color:#1156ac;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 #staffopen{margin-top:19px;background:#ffffffe8;border-radius:24px;color:#214975;font-size:14px;font-weight:700;padding:9px 18px;box-shadow:0 2px 0 #5e8dbc60}
-.demobox,.line,.filters{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.demobox{border-radius:10px;background:#e7f3ff;padding:3px 12px;font-size:14px;margin-bottom:-7px}
-.consent{display:flex;align-items:flex-start;gap:8px}
-.consent input{margin:1px 0 0;width:18px;height:18px;flex-shrink:0;accent-color:#1259bf}
-.consent span{font-size:14px;color:#405777;line-height:1.4;font-weight:500}
+.line,.filters{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .error{margin:0;color:#a12d0b;font-size:14px;font-weight:bold}
 .error:empty,#firm:empty{display:none}
 .mini{display:grid;place-items:center;position:absolute;top:15%;width:115px;aspect-ratio:.84;background:linear-gradient(#75c1ff,#e4f6ff);border:5px solid white;border-radius:18px;box-shadow:0 5px 0 #5b92c6,0 9px 11px #0d30752b}
@@ -317,7 +317,40 @@ dialog p{overflow-wrap:anywhere}
  #rankRefresh{font-size:13px}
  .rankrow{gap:5px;grid-template-columns:24px 1fr 50px 74px}
 }
-.card.waiting{opacity:.68;transform:scale(.97)}
+#pending{max-width:480px}
+#pending p{font-size:16px;line-height:1.5;margin:10px auto}
+#pending .sub{font-size:14px;color:#416389}
+#resend{margin:10px 0}
+
+body{font-size:16px}
+#home{padding:24px 0 32px}
+#home h1{margin-bottom:30px}
+#signup{max-width:600px}
+.sub{font-size:16px}
+#ticket .primary{margin:20px auto 8px}
+.panel label,.panel legend,.choices span{font-size:15px}
+.choices label:has(input:focus-visible) span{outline:3px solid #ff982a;outline-offset:2px}
+#backToForm{margin-top:7px;padding:6px 14px;border-radius:20px;background:#ffffffbf;font-weight:bold;font-size:14px}
+#notice{margin-top:12px}
+@media(min-width:941px){.mini.left{left:-141px}.mini.right{right:-141px}}
+@media(max-width:640px){
+ #home{width:94vw;padding:22px 0}
+ #home h1{margin-bottom:24px}
+ .panel label,.panel legend,.choices span{font-size:14px}
+ .categories{grid-template-columns:.86fr 1.4fr 1fr}
+ .categories span{font-size:clamp(12px,3.55vw,14px)}
+ .panel input:not([type=radio]){padding:11px 12px}
+ .sub{font-size:15px}
+ .stat svg{display:none}
+}
+@media(max-width:580px) and (orientation:portrait){.card{height:clamp(112px,calc((100svh - 298px)/4),174px)}}
+@media(max-height:590px) and (orientation:landscape){
+ #home{display:flex;flex-direction:column;grid-template-columns:none}
+ #board{grid-row:1/6}
+ .card{height:max(68px,calc((100svh - 44px)/4))}
+ #gamepage{row-gap:3px}
+ .toolbar{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -367,8 +400,6 @@ dialog p{overflow-wrap:anywhere}
 </section>
 <section id="signup" class="panel" hidden>
  <div class="deck-art" aria-hidden="true"><i class="mini left"><span class="art" style="background-position:0 0"></span></i><i class="mini right"><span class="art" style="background-position:0 66.6667%"></span></i></div>
- <h2>Daftar untuk bermain</h2>
- <p class="sub">16 kartu &nbsp; · &nbsp; 3 menit &nbsp; · &nbsp; 1 kesempatan</p>
  <form id="registration" autocomplete="off">
   <div class="fields">
    <label>Nama pengunjung<input name="name" maxlength="70" placeholder="Nama lengkap" required></label>
@@ -395,14 +426,19 @@ dialog p{overflow-wrap:anywhere}
     <label class="amount">Nominal pengajuan (Rp) <small>Opsional</small><input name="amount" inputmode="numeric" placeholder="Contoh 500.000.000"></label>
    </fieldset>
   </fieldset>
-  <div class="demobox"><strong>Uji coba · Data fiktif saja</strong><button type="button" id="example" class="link">Isi contoh</button></div>
-  <label class="consent"><input name="confirmed" type="checkbox" value="yes" required><span>Saya menggunakan data simulasi. Data disimpan untuk registrasi, pembatasan permainan, dan verifikasi hadiah. Papan skor hanya menampilkan inisial, skor, dan waktu.</span></label>
   <p id="regerror" class="error" role="alert"></p>
   <button class="primary" id="submitreg">Daftar &amp; main</button>
-  <p class="tiny">Waktu dimulai saat kartu pertama dibuka. Satu sesi per nomor HP dan browser.</p>
+  <p class="tiny">Satu kesempatan per nomor HP dan browser. Data pendaftaran dan hasil disimpan di Google Sheets untuk pencatatan dan verifikasi hadiah. Papan skor menampilkan inisial, skor, dan waktu.</p>
  </form>
 </section>
-<section id="ticket" class="panel" hidden>
+<section id="pending" class="panel" hidden>
+ <h2 id="pendingTitle"></h2>
+ <div class="metrics"><div>Skor<strong id="pendingScore"></strong></div><div>Waktu bermain<strong id="pendingTime"></strong></div></div>
+ <p id="sendStatus" role="status"></p>
+ <button id="resend" class="primary" hidden>Kirim ulang hasil</button>
+ <p class="sub">Tunggu konfirmasi sebelum menunjukkan hasil ke petugas.</p>
+</section>
+<section id="ticket"  class="panel" hidden>
  <div id="prize"><svg id="cup" viewBox="0 0 100 90" aria-hidden="true"><g fill="#ffcf36" stroke="#b96519" stroke-width="4" stroke-linejoin="round"><path d="M29 16H8Q9 46 38 45M71 16h21Q91 46 62 45M45 49v18l-14 6v7h38v-7l-14-6V49"/><path d="M24 8h52q0 48-26 48T24 8Z"/></g><path fill="#fff" d="M50 15l4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1Z"/></svg></div><h2 id="outcome"></h2><p class="sub" id="summary"></p>
  <div class="who"><h3 id="person"></h3><span id="kind"></span><p id="firm"></p></div>
  <div class="metrics"><div>Skor akhir<strong id="points"></strong></div><div>Waktu bermain<strong id="elapsed"></strong></div></div>
@@ -472,8 +508,9 @@ function format(seconds){
 function label(card,description){
   card.setAttribute('aria-label','Kartu '+card.dataset.num+', '+description);
 }
-function fitText(){
-  for(const face of board.querySelectorAll('.face')){
+function fitText(scope){
+  const parent=scope?.querySelectorAll?scope:board;
+  for(const face of parent.querySelectorAll('.up .face')){
     const copy=face.querySelector('.copy');
     copy.style.fontSize='';
     const art=face.querySelector('.art');
@@ -495,14 +532,14 @@ if('ResizeObserver' in window) new ResizeObserver(fitText).observe(board);
 window.addEventListener('resize',fitText);
 const registration=el('registration'), fields=registration.elements;
 let play=null;
-let syncing=false, mismatchTimer, serverBase=Date.now(), clockBase=performance.now(), polling, staffTimer;
-const now=()=>serverBase+(performance.now()-clockBase);
+let syncing=false, mismatchTimer, serverBase=Date.now(), clockBase=performance.now(), polling, wallBase=Date.now();
+const now=()=>Math.floor(serverBase+Math.max(0,performance.now()-clockBase,Date.now()-wallBase));
 const put=(id,value)=>el(id).textContent=value;
 function screen(id){
- for(const part of ['signup','ticket','loading'])el(part).hidden=id!==part;
+ for(const part of ['signup','ticket','loading','pending'])el(part).hidden=id!==part;
  el('gamepage').hidden=id!=='gamepage';
  el('home').hidden=id==='gamepage';
- el('leaders').hidden=id!=='signup'&&id!=='ticket';
+ el('leaders').hidden=id!=='ticket';
  if(!el('leaders').hidden)refreshLeaders();
 
 
@@ -525,11 +562,12 @@ async function request(action,extra={}){
  try{browser=identity()}catch{throw Error('Aktifkan penyimpanan browser untuk melanjutkan.')}
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),24000);
  try{
-  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',signal:ctrl.signal,body:JSON.stringify({action,browser,...extra})});
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',signal:ctrl.signal,body:JSON.stringify({action,browser,version:2,...extra})});
   const msg=await response.json();
   if(!response.ok||!Number.isFinite(msg.now))throw Error();
   if(msg.error)throw Object.assign(Error(msg.error),{status:msg.status||400});
-  if(action!=='leaders'){serverBase=msg.now;clockBase=performance.now()}
+  if(msg.version!==2||msg.release!=='KTU-3')throw Object.assign(Error('Versi permainan belum sesuai. Hubungi petugas booth KTU.'),{status:409});
+  if(action!=='leaders'){serverBase=msg.now;clockBase=performance.now();wallBase=Date.now()}
   return msg;
  }catch(e){
   if(e.status)throw e;
@@ -565,30 +603,22 @@ fields.amount.oninput=()=>{
  const digits=fields.amount.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,15);
  fields.amount.value=digits?Number(digits).toLocaleString('id-ID'):'';
 };
-el('example').onclick=()=>{
- fields.name.value='Ayu Contoh';
- fields.phone.value='0899'+String(Math.floor(Math.random()*1e8)).padStart(8,'0');
- if(!fields.category.value)fields.category.value='Broker/Sales Developer';
- fields.company.value='PT Contoh Properti';fields.nip.value='DEMO-123';
- registration.querySelectorAll('[name=branch]').forEach(i=>i.value='Cabang Contoh');
- if(!fields.plan.value)fields.plan.value='Ya';
- fields.facility.value='Pembiayaan pembelian properti';fields.amount.value='500.000.000';
- branches();put('regerror','');
-};
+function registrationError(message){
+ put('regerror',message);
+ el('regerror').scrollIntoView({block:'nearest'});
+}
 registration.onsubmit=async e=>{
  e.preventDefault();if(syncing)return;
- const data=Object.fromEntries(new FormData(registration));put('submitreg','Memeriksa data…');
- put('regerror','');el('submitreg').disabled=syncing=true;
- try{const res=await request('register',{data});render(res.play)}
+ const data=Object.fromEntries(new FormData(registration));
+ const phone=data.phone.replace(/[ ().-]/g,'').replace(/^(?:\+?62|0)/,'0');
+ if(!/^08[1-9]\d{7,10}$/.test(phone))return registrationError('Masukkan nomor HP dengan 10–13 digit, diawali 08 atau +628.');
+ if(['name','branch','company','nip'].some(k=>k in data&&!data[k].trim()))return registrationError('Lengkapi data pengunjung terlebih dahulu.');
+ if(data.amount&&!/^[1-9]\d{0,14}$/.test(data.amount.replaceAll('.','')))return registrationError('Masukkan nominal dalam rupiah, maksimal 15 digit.');
+ put('submitreg','Memeriksa data…');put('regerror','');el('submitreg').disabled=syncing=true;
+ try{const res=await request('register',{data});accept(res.play)}
  catch(e){put('regerror',e.message)}
  finally{el('submitreg').disabled=syncing=false;put('submitreg','Daftar & main')}
 };
-function ticker(){
- if(!play||!play.started||play.finished)return;
- const left=Math.max(0,Math.ceil((play.started+180000-now())/1000));
- put('time',format(left));el('time').classList.toggle('urgent',left<=30);
- if(!left&&!syncing)sync();
-}
 function results(){
  screen('ticket');
  put('outcome',play.score===100?'Kamu berhasil!':'Waktu habis!');
@@ -617,64 +647,178 @@ function drawCard(button,sprite,index){
  }
  button.disabled=matched;
 }
-function render(next){
- const old=play;
- play=next;clearTimeout(mismatchTimer);clearInterval(polling);
+// Progres lokal tidak menyimpan nama, nomor HP, NIP, atau isian formulir.
+const roundKey=storageKey+':round-v2';
+const LIMIT=SECONDS*1000, PAUSE=1000;
+let sending=false, retryTimer;
+function storeRound(){
+ const data={...play,owner:identity(),savedAt:Date.now(),serverAt:now()};
+ localStorage.setItem(roundKey,JSON.stringify(data));
+}
+function readRound(){
+ const data=JSON.parse(localStorage.getItem(roundKey)||'null');
+ if(!data||data.owner!==identity())return null;
+ return data;
+}
+function restoreClock(data){
+ serverBase=data.serverAt+Math.max(0,Date.now()-data.savedAt);
+ clockBase=performance.now();wallBase=Date.now();
+}
+function startBoard(data){
+ clearInterval(polling);clearTimeout(mismatchTimer);
+ play=data;
  if(!play){screen('signup');branches();return}
- registration.reset();branches();
- if(play.finished){results();window.scrollTo(0,0);return}
+ if(play.finished){pending();return}
  screen('gamepage');
- if(!old)window.scrollTo(0,0);
  if(!board.children.length){
   for(let index=0;index<16;index++){
    const card=document.createElement('button');card.className='card';card.dataset.num=index+1;
-   card.innerHTML='<span class="inner" aria-hidden="true"><span class="side back"><svg viewBox="0 0 150 133"><use href="#cover"/></svg></span><span class="side face"><span class="art"></span><span class="copy"></span></span></span>';
+   card.innerHTML='<span class="inner" aria-hidden="true"><span class="side back"><svg viewBox="0 0 150 133"><use href="#cover"/></svg></span><span class="side face"><span class="art"></span><span class="copy"></span></span>';
    card.onclick=()=>selectCard(index);board.append(card);
   }
  }
  play.faces.forEach((sprite,index)=>drawCard(board.children[index],sprite,index));
- fitText();put('pairs',play.matched.length/2+'/8');put('score',scoreFor(play.score/12.5));
- if(!play.started){put('time','03:00');notice('Buka kartu pertama untuk mulai. Tiap pasangan bernilai 12,5 poin.')}
- else if(play.hide){
-  notice('Belum cocok. Ingat letak kedua kartu ini!');
-  mismatchTimer=setTimeout(()=>{
-   if(play.finished)return;
-   for(const i of play.open){play.faces[i]=null;drawCard(board.children[i],null,i)}
-   play.open=[];play.hide=0;notice('Pilih dua kartu lagi.');
-  },Math.max(0,play.hide-now()));
- }else if(play.open.length){
-  const sprite=play.faces[play.open[0]];
-  notice(bank[sprite>>1][sprite%2]);
- }else if(old&&old.score<play.score)notice('Cocok! Kamu sudah menemukan '+play.matched.length/2+' dari 8 pasangan.');
+ fitText();stats();window.scrollTo(0,0);
+ if(!play.started)notice('Buka kartu pertama untuk mulai. Tiap pasangan bernilai 12,5 poin.');
+ else if(play.hide)scheduleClose();
+ else if(play.open.length)showText(play.open[0]);
  else notice('Lanjutkan mencari pasangan kartu biru dan kuning.');
- ticker();polling=setInterval(ticker,200);
+ polling=setInterval(ticker,150);ticker();
+}
+function accept(next){
+ registration.reset();branches();
+ if(!next)return startBoard(null);
+ if(next.finished){
+  clearInterval(polling);clearTimeout(mismatchTimer);clearTimeout(retryTimer);
+  play=next;localStorage.removeItem(roundKey);results();return;
+ }
+ if(!next.deck||next.deck.length!==16)throw Error('Versi Apps Script belum sesuai. Hubungi petugas booth KTU.');
+ const cached=readRound();
+ if(cached&&cached.session===next.session){restoreClock(cached);return startBoard(cached)}
+ const {name,category,company,...game}=next;
+ play={...game,moves:[]};storeRound();startBoard(play);
+}
+function stats(){
+ put('pairs',play.matched.length/2+'/8');put('score',scoreFor(play.score/12.5));
+}
+function showText(i){
+ const id=play.faces[i];notice(bank[id>>1][id%2]);
+}
+function scheduleClose(){
+ clearTimeout(mismatchTimer);
+ notice('Belum cocok. Ingat letak kedua kartu ini!');
+ mismatchTimer=setTimeout(closePair,Math.max(0,play.hide-now()));
+}
+function closePair(){
+ if(!play||!play.hide||play.finished)return;
+ if(now()<play.hide)return scheduleClose();
+ for(const i of play.open){play.faces[i]=null;drawCard(board.children[i],null,i)}
+ play.open=[];play.hide=0;notice('Pilih dua kartu lagi.');
+}
+function ticker(){
+ if(!play||play.finished)return;
+ const left=!play.started?SECONDS:Math.max(0,Math.ceil((play.started+LIMIT-now())/1000));
+ put('time',format(left));el('time').classList.toggle('urgent',left<=30);
+ if(!left)return finish(play.started+LIMIT);
+ if(play.hide && play.hide<=now())closePair();
+}
+function selectCard(index){
+ if(!play||play.finished)return;
+ const at=now();
+ if(play.started && at>=play.started+LIMIT)return finish(play.started+LIMIT);
+ if(play.hide && at>=play.hide)closePair();
+ if(play.hide||play.faces[index]!==null)return;
+ if(!play.started)play.started=at;
+ play.moves.push((at-play.started)*16+index);
+ play.faces[index]=play.deck[index];
+ play.open.push(index);
+ const button=board.children[index];
+ let sound=370;
+ if(play.open.length===1)showText(index);
+ else{
+  play.turns++;
+  const [a,b]=play.open;
+  if((play.deck[a]>>1)===(play.deck[b]>>1)){
+   play.matched.push(a,b);play.open=[];play.score=play.matched.length*6.25;
+   drawCard(board.children[a],play.faces[a],a);
+   sound=720;stats();notice('Cocok! Kamu sudah menemukan '+play.matched.length/2+' dari 8 pasangan.');
+  }else{play.hide=at+PAUSE;sound=220;scheduleClose()}
+ }
+ drawCard(button,play.faces[index],index);
+ fitText(button);
+ if(play.matched.length===16)finish(at);
+ else{
+  try{storeRound()}catch{notice('Memori browser penuh. Tetap di halaman ini sampai skor terkirim.')}
+ }
+ tone(sound);
+}
+function finish(end){
+ if(!play||play.finished)return;
+ play.finished=end;
+ clearInterval(polling);clearTimeout(mismatchTimer);
+ try{storeRound()}catch{}
+ pending();
+}
+function pending(){
+ screen('pending');
+ put('pendingTitle',play.score===100?'Semua pasangan cocok!':'Waktu habis!');
+ put('pendingScore',scoreFor(play.score/12.5)+'/100');
+ put('pendingTime',format(Math.ceil((play.finished-play.started)/1000)));
+ window.scrollTo(0,0);
+ sendResult();
+}
+async function sendResult(){
+ if(sending||!play?.finished||!play.moves)return;
+ clearTimeout(retryTimer);sending=true;
+ el('resend').hidden=true;
+ put('sendStatus','Menyimpan hasil permainan…');
+ try{
+  const {session,started:start,moves}=play;
+  const reply=await request('finish',{session,start,moves});
+  if(!reply.play?.finished)throw Error('Belum ada konfirmasi.');
+  accept(reply.play);
+ }catch(e){
+  const retryable=!e.status||e.status===429||e.status>=500;
+  put('sendStatus',retryable?'Hasil belum tersimpan di Google Sheets. Cek koneksi dan biarkan halaman ini terbuka.':e.message);
+  el('resend').hidden=false;
+  if(retryable)retryTimer=setTimeout(sendResult,12000);
+ }finally{sending=false}
 }
 function connectionError(e){
  clearInterval(polling);screen('loading');put('loadingtext',e.message);el('retry').hidden=false;
 }
-async function sync(){
- if(syncing)return;
+async function boot(){
+ if(syncing||sending)return;
  syncing=true;el('retry').hidden=true;
- try{render((await request('state')).play)}
- catch(e){connectionError(e)}
- finally{syncing=false}
-}
-async function selectCard(index){
- if(syncing||!play||play.finished||play.hide||play.faces[index]!==null)return;
- if(play.started&&now()>=play.started+180000)return sync();
- syncing=true;
  try{
-  notice('Membuka kartu…');board.children[index].classList.add('waiting');
-  const next=(await request('flip',{index,revision:play.revision})).play;
-  tone(next.score>play.score?720:next.hide?220:370);render(next);
+  const cached=readRound();
+  if(cached){restoreClock(cached);startBoard(cached)}
+  else accept((await request('state')).play);
  }catch(e){connectionError(e)}
  finally{syncing=false}
 }
-document.addEventListener('visibilitychange',()=>{
- if(!document.hidden&&(!el('gamepage').hidden||!el('ticket').hidden))sync();
+function resume(){
+ if(!play||sending||syncing)return;
+ if(!play.finished || play.moves){
+  const cached=readRound();
+  if(!cached)return boot();
+  if(cached.finished&&!play.finished || cached.moves.length>play.moves.length){
+   restoreClock(cached);startBoard(cached);return;
+  }
+  ticker();
+ }
+}
+window.addEventListener('storage',e=>{
+ if(e.key!==roundKey||sending||syncing)return;
+ if(!e.newValue){if(play?.moves)boot();return}
+ const cached=readRound();
+ if(cached){restoreClock(cached);startBoard(cached)}
 });
-window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-el('retry').onclick=el('refreshResult').onclick=sync;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
+window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
+window.addEventListener('online',sendResult);
+el('resend').onclick=sendResult;
+el('retry').onclick=el('refreshResult').onclick=boot;
 function node(tag,value){const n=document.createElement(tag);if(value!=null)n.textContent=value;return n}
-sync();
+boot();
 </script></body></html>

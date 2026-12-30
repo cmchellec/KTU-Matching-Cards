@@ -602,6 +602,7 @@ function registrationError(message){
 registration.onsubmit=async e=>{
  e.preventDefault();if(syncing)return;
  const data=Object.fromEntries(new FormData(registration));
+ if (data.category === 'Nasabah BCA') data.category = 'Pengunjung Booth';
  const phone=data.phone.replace(/[ ().-]/g,'').replace(/^(?:\+?62|0)/,'0');
  if(!/^08[1-9]\d{7,10}$/.test(phone))return registrationError('Masukkan nomor HP dengan 10–13 digit, diawali 08 atau +628.');
  if(['name','branch','company'].some(k=>k in data&&!data[k].trim()))return registrationError('Lengkapi data pengunjung terlebih dahulu.');
